@@ -46,22 +46,26 @@ with st.form("survey_form"):
     # This block of code runs ONLY when the submit button is clicked.
     if submitted:
         # --- YOUR LOGIC GOES HERE ---
-        new_data = [
-                    {"Semester": category_input1, "Credit Hours": value_input1},
-                    {"Semester": category_input2, "Credit Hours": value_input2},
-                    {"Semester": category_input3, "Credit Hours": value_input3},
-                    {"Semester": category_input4, "Credit Hours": value_input4},
-                    {"Semester": category_input5, "Credit Hours": value_input5},
-                    {"Semester": category_input6, "Credit Hours": value_input6},
-                    {"Semester": category_input7, "Credit Hours": value_input7},
-                    {"Semester": category_input8, "Credit Hours": value_input8},
-                  ]
-        new_df = pd.DataFrame(new_data)
+        import csv
+        infile = open("data.csv", mode = "w", newline="\n")
+        headers = ("Semester", "Credit Hours")
+        csv.writer(infile).writerow(headers)
+        new_data ={ 
+                    category_input1:value_input1,
+                    category_input2: value_input2,
+                    category_input3: value_input3,
+                    category_input4: value_input4,
+                    category_input5: value_input5,
+                    category_input6: value_input6,
+                    category_input7: value_input7,
+                    category_input8: value_input8}
+        for category_input, value_input in new_data.items():
+            if category_input != "":
+                csv.writer(infile).writerow([category_input, value_input])
+        infile.close()
+        
 
-        if os.path.exists("data.csv"):
-            new_df.to_csv("data.csv", mode="w", header=True, index=False)
-        else:
-            new_df.to_csv("data.csv", mode="w", header=True, index=False)
+        
         # TO DO:
         # 1. Create a new row of data from 'category_input' and 'value_input'.
         # 2. Append this new row to the 'data.csv' file.
@@ -70,6 +74,7 @@ with st.form("survey_form"):
         #    - Don't forget to add a newline character '\n' at the end.
         
         st.success("Your data has been submitted!")
+        
     
 
 
